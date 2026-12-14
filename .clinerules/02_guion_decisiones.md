@@ -15,6 +15,10 @@
 - Cierre de 10-15 s con el dilema A/B y una pregunta para comentarios.
 - Narración en español, 2.ª o 3.ª persona, frases cortas, ritmo pausado.
 
+## Generación automática
+- `python scripts/generar_guion.py --episodio XX --tema "..." --estilo terror|curiosidad
+  [--personaje nombre]` usa MODELO_GUION; sin `--confirmar` solo muestra el costo.
+
 ## Raíz del JSON
 `titulo`, `personajes[]`, `dilema{pregunta, A, B}`, `resumen_para_siguiente`.
 

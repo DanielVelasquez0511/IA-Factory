@@ -1,0 +1,338 @@
+{
+  "estilo": "8bit_sin_voz",
+  "sin_voz": true,
+  "titulo": "Simulacro 8 bits: como cicatriza una herida en la piel pas",
+  "personajes": [],
+  "dilema": {
+    "pregunta": "¿Qué etapa te sorprendió más?",
+    "A": "Coagulación",
+    "B": "Defensas"
+  },
+  "resumen_para_siguiente": "Resumen de prueba.",
+  "escenas": [
+    {
+      "id": 1,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Herida",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 1 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_zoom_in",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 2,
+      "palabras_clave": []
+    },
+    {
+      "id": 2,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Plaquetas",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 2 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_pan",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 3,
+      "palabras_clave": []
+    },
+    {
+      "id": 3,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Coagulación",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 3 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_zoom_in",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 4,
+      "palabras_clave": []
+    },
+    {
+      "id": 4,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Costra",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 4 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_pan",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 5,
+      "palabras_clave": []
+    },
+    {
+      "id": 5,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Alerta",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 5 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_zoom_in",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 1,
+      "palabras_clave": []
+    },
+    {
+      "id": 6,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Defensas",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 6 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_pan",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 2,
+      "palabras_clave": []
+    },
+    {
+      "id": 7,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Limpieza",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 7 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_zoom_in",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 3,
+      "palabras_clave": []
+    },
+    {
+      "id": 8,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Anticuerpos",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 8 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_pan",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 4,
+      "palabras_clave": []
+    },
+    {
+      "id": 9,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Fibras",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 9 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_zoom_in",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 5,
+      "palabras_clave": []
+    },
+    {
+      "id": 10,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Vasos nuevos",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 10 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_pan",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 1,
+      "palabras_clave": []
+    },
+    {
+      "id": 11,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Células nuevas",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 11 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_zoom_in",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 2,
+      "palabras_clave": []
+    },
+    {
+      "id": 12,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Cierre",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 12 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_pan",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 3,
+      "palabras_clave": []
+    },
+    {
+      "id": 13,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Nueva piel",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 13 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_zoom_in",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 4,
+      "palabras_clave": []
+    },
+    {
+      "id": 14,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Resultado",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 14 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_pan",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 5,
+      "palabras_clave": []
+    },
+    {
+      "id": 15,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Herida",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 15 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_zoom_in",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 1,
+      "palabras_clave": []
+    },
+    {
+      "id": 16,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Plaquetas",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 16 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_pan",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 2,
+      "palabras_clave": []
+    },
+    {
+      "id": 17,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Coagulación",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 17 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_zoom_in",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 3,
+      "palabras_clave": []
+    },
+    {
+      "id": 18,
+      "duracion_s": 4.0,
+      "narracion": "",
+      "rotulo": "Costra",
+      "plano": "corte transversal pixel art de la piel",
+      "accion": "Etapa 18 de como cicatriza una herida en la piel paso a paso: glóbulos rojos y plaquetas pixelados avanzan por un vaso",
+      "expresion": "neutra, didáctica",
+      "camara": "plano fijo frontal",
+      "ambiente": "fondo plano azul oscuro con cuadrícula",
+      "movimiento": "local_pan",
+      "sfx": [
+        "bip_8bit",
+        "pop_celula"
+      ],
+      "tension": 4,
+      "palabras_clave": []
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "titulo": "El Granero del Tiempo",
+  "personajes": [
+    {
+      "nombre": "marta",
+      "descripcion": "mujer de treinta años, cabello castaño recogido en coleta deshecha, chaqueta oscura desgastada, rostro pálido con ojeras"
+    },
+    {
+      "nombre": "lucas",
+      "descripcion": "hombre de treinta y cinco años, cabello corto oscuro, camisa a cuadros gris, complexión delgada"
+    }
+  ],
+  "dilema": {
+    "pregunta": "¿Qué harías tú para escapar?",
+    "A": "cruzar la puerta izquierda confiando en el temporizador",
+    "B": "cruzar la puerta derecha desafiando las sombras"
+  },
+  "resumen_para_siguiente": "Marta y Lucas despiertan en un granero oscuro junto a un temporizador gigante. Deben elegir una puerta antes de que el tiempo se agote.",
+  "escenas": [
+    {
+      "id": 1,
+      "duracion_s": 6.0,
+      "narracion": "El aire huele a polvo y humedad. Marta abre los ojos en la oscuridad absoluta.",
+      "plano": "primer plano",
+      "accion": "marta parpadea lentamente intentando enfocar la vista en la penumbra.",
+      "expresion": "desorientación y miedo sutil",
+      "camara": "fija",
+      "ambiente": "oscuridad densa con motas de polvo flotando",
+      "movimiento": "local_zoom_in",
+      "sfx": [
+        "respiracion_agitada",
+        "crujido_madera"
+      ],
+      "tension": 1,
+      "palabras_clave": [
+        "humedad",
+        "oscuridad"
+      ],
+      "personaje": "marta"
+    },
+    {
+      "id": 2,
+      "duracion_s": 6.0,
+      "narracion": "A su lado, Lucas yace inmóvil sobre el suelo de tablones crujientes.",
+      "plano": "plano medio",
+      "accion": "lucas tose débilmente y se levanta apoyando las manos en el suelo.",
+      "expresion": "confusión y dolor",
+      "camara": "contrapicado",
+      "ambiente": "luz tenue filtrándose por las rendijas del techo",
+      "movimiento": "local_pan",
+      "sfx": [
+        "tos_seca"
+      ],
+      "tension": 1,
+      "palabras_clave": [
+        "suelo",
+        "inmóvil"
+      ]
+    },
+    {
+      "id": 3,
+      "duracion_s": 7.0,
+      "narracion": "En la pared del fondo, un reloj digital brilla con números rojos parpadeantes.",
+      "plano": "plano general",
+      "accion": "el panel digital marca una cuenta atrás inexorable en completo silencio.",
+      "expresion": "seriedad",
+      "camara": "panorámica lenta",
+      "ambiente": "resplandor rojo intenso en la pared de madera",
+      "movimiento": "local_zoom_out",
+      "sfx": [
+        "zumbido_electrico"
+      ],
+      "tension": 2,
+      "palabras_clave": [
+        "reloj",
+        "números"
+      ]
+    },
+    {
+      "id": 4,
+      "duracion_s": 6.0,
+      "narracion": "Setenta y dos minutos. Nadie responde a los gritos de auxilio.",
+      "plano": "primer plano",
+      "accion": "marta mira fijamente los dígitos rojos mientras aprieta los puños.",
+      "expresion": "creciente inquietud",
+      "camara": "fija",
+      "ambiente": "sombras alargadas proyectadas por la luz del temporizador",
+      "movimiento": "local_zoom_in",
+      "sfx": [
+        "eco_lejano"
+      ],
+      "tension": 2,
+      "palabras_clave": [
+        "minutos",
+        "auxilio"
+      ],
+      "personaje": "marta"
+    },
+    {
+      "id": 5,
+      "duracion_s": 6.0,
+      "narracion": "A ambos lados del granero, dos puertas idénticas de madera pesada aguardan.",
+      "plano": "plano americano",
+      "accion": "lucas señala con la mano temblorosa hacia los extremos de la estancia.",
+      "expresion": "incredulidad",
+      "camara": "paneo lateral",
+      "ambiente": "corrientes de aire frío que cruzan la habitación",
+      "movimiento": "local_pan",
+      "sfx": [
+        "golpe_viento"
+      ],
+      "tension": 2,
+      "palabras_clave": [
+        "puertas",
+        "madera"
+      ]
+    },
+    {
+      "id": 6,
+      "duracion_s": 7.0,
+      "narracion": "Ninguna pista. Ninguna nota explicativa sobre qué hay al otro lado.",
+      "plano": "primer plano",
+      "accion": "marta recorre con los dedos la superficie fría de la pared buscando un mecanismo.",
+      "expresion": "frustración",
+      "camara": "cámara en mano sutil",
+      "ambiente": "penumbra agobiante que reduce el campo visual",
+      "movimiento": "local_zoom_out",
+      "sfx": [
+        "raspado_madera"
+      ],
+      "tension": 3,
+      "palabras_clave": [
+        "pista",
+        "nota"
+      ],
+      "personaje": "marta"
+    },
+    {
+      "id": 7,
+      "duracion_s": 6.0,
+      "narracion": "Un sonido metálico resuena desde el piso superior, como cadenas arrastrándose.",
+      "plano": "contrapicado",
+      "accion": "ambos levantan la vista hacia el techo oscuro con los ojos abiertos de par en par.",
+      "expresion": "alerta máxima",
+      "camara": "fija",
+      "ambiente": "oscuridad espesa arriba",
+      "movimiento": "local_zoom_in",
+      "sfx": [
+        "cadenas_arrastrandose"
+      ],
+      "tension": 3,
+      "palabras_clave": [
+        "sonido",
+        "cadenas"
+      ],
+      "personaje": "marta"
+    },
+    {
+      "id": 8,
+      "duracion_s": 6.0,
+      "narracion": "El temporizador acelera su ritmo visual, parpadeando con más fuerza.",
+      "plano": "detalle",
+      "accion": "los números rojos cambian con mayor velocidad reflejándose en las pupilas.",
+      "expresion": "tensión",
+      "camara": "zoom rápido",
+      "ambiente": "destellos rojos intermitentes en la oscuridad",
+      "movimiento": "local_zoom_in",
+      "sfx": [
+        "tic_tac_acelerado"
+      ],
+      "tension": 4,
+      "palabras_clave": [
+        "ritmo",
+        "fuerza"
+      ]
+    },
+    {
+      "id": 9,
+      "duracion_s": 7.0,
+      "narracion": "Lucas se acerca a la puerta izquierda y apoya la oreja contra los tablones.",
+      "plano": "plano medio",
+      "accion": "lucas contiene la respiración escuchando atentamente hacia el exterior.",
+      "expresion": "concentración tensa",
+      "camara": "fija",
+      "ambiente": "silencio sepulcral interrumpido por el reloj",
+      "movimiento": "local_pan",
+      "sfx": [
+        "crujido_suave"
+      ],
+      "tension": 4,
+      "palabras_clave": [
+        "izquierda",
+        "oreja"
+      ]
+    },
+    {
+      "id": 10,
+      "duracion_s": 6.0,
+      "narracion": "Un susurro apenas audible cruza desde la puerta derecha.",
+      "plano": "primer plano",
+      "accion": "marta da un paso atrás sobresaltada por el sonido inesperado.",
+      "expresion": "sobresalto",
+      "camara": "fija",
+      "ambiente": "sombra amenazante proyectada junto al marco derecho",
+      "movimiento": "video_ia",
+      "sfx": [
+        "susurro_lejano"
+      ],
+      "tension": 4,
+      "palabras_clave": [
+        "susurro",
+        "derecha"
+      ],
+      "personaje": "marta"
+    },
+    {
+      "id": 11,
+      "duracion_s": 6.0,
+      "narracion": "El reloj se detiene de repente en un número impar antes de apagarse por completo.",
+      "plano": "plano general",
+      "accion": "la pantalla roja parpadea una última vez y se apaga dejándolos en la oscuridad.",
+      "expresion": "terror sordo",
+      "camara": "fija",
+      "ambiente": "oscuridad total y opresiva",
+      "movimiento": "local_zoom_out",
+      "sfx": [
+        "apagon_electrico"
+      ],
+      "tension": 5,
+      "palabras_clave": [
+        "detiene",
+        "oscuridad"
+      ]
+    },
+    {
+      "id": 12,
+      "duracion_s": 6.0,
+      "narracion": "Ambas puertas emiten un clic mecánico simultáneo en la penumbra.",
+      "plano": "primer plano",
+      "accion": "marta gira la cabeza rápidamente hacia ambos lados en la oscuridad.",
+      "expresion": "desesperación",
+      "camara": "movimiento errático",
+      "ambiente": "silencio absoluto tras el mecanismo",
+      "movimiento": "local_pan",
+      "sfx": [
+        "clic_mecanico"
+      ],
+      "tension": 5,
+      "palabras_clave": [
+        "puertas",
+        "clic"
+      ],
+      "personaje": "marta"
+    },
+    {
+      "id": 13,
+      "duracion_s": 6.0,
+      "narracion": "¿Qué harías tú: cruzar la puerta izquierda confiando en el temporizador, o cruzar la puerta derecha desafiando las sombras?",
+      "plano": "plano detalle",
+      "accion": "las manillas de ambas puertas comienzan a girar lentamente hacia adentro.",
+      "expresion": "penumbra total",
+      "camara": "fija",
+      "ambiente": "tinieblas absolutas envolviendo la escena",
+      "movimiento": "local_zoom_in",
+      "sfx": [
+        "crujido_final"
+      ],
+      "tension": 5,
+      "palabras_clave": [
+        "izquierda",
+        "derecha"
+      ]
+    }
+  ]
+}

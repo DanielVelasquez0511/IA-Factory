@@ -37,6 +37,7 @@ DIR_MUSICA = DIR_ASSETS / "musica"
 DIR_FUENTES = DIR_ASSETS / "fuentes"
 DIR_EPISODIOS = RAIZ / "episodios"
 ARCHIVO_ESTILO = DIR_MEMORIA / "estilo.md"
+ARCHIVO_ESTILO_VISUAL = DIR_MEMORIA / "estilo_visual.md"
 ARCHIVO_SERIE = DIR_MEMORIA / "serie.json"
 ARCHIVO_REFERENCIAS = DIR_MEMORIA / "referencias.json"
 
@@ -45,6 +46,10 @@ OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
 OPENROUTER_API_ORIGIN = os.getenv("OPENROUTER_API_ORIGIN", "https://openrouter.ai").rstrip("/")
 MODELO_IMAGEN = os.getenv("MODELO_IMAGEN", "")
 MODELO_VIDEO = os.getenv("MODELO_VIDEO", "")
+MODELO_GUION = os.getenv("MODELO_GUION", "google/gemini-3.5-flash-lite")
+MODELO_QA = os.getenv("MODELO_QA", "google/gemini-2.5-flash")
+# Oído IA (auditoría de voz): modelo con ENTRADA DE AUDIO; si no se define, usa MODELO_QA.
+MODELO_OIDO_IA = os.getenv("MODELO_OIDO_IA", "").strip() or MODELO_QA
 ELEVENLABS_API_KEY = os.getenv("ELEVENLABS_API_KEY", "")
 ELEVENLABS_VOICE_ID = os.getenv("ELEVENLABS_VOICE_ID", "")
 ELEVENLABS_MODEL = os.getenv("ELEVENLABS_MODEL", "eleven_flash_v2_5")
@@ -61,6 +66,12 @@ def _entero_env(nombre: str, defecto: int) -> int:
     except (TypeError, ValueError):
         return defecto
 
+
+_fp = os.getenv("FFPROBE_PATH", "")
+if not _fp:
+    _p = Path(FFMPEG_PATH)
+    _fp = str(_p.with_name(_p.name.replace("ffmpeg", "ffprobe"))) if "ffmpeg" in _p.name else "ffprobe"
+FFPROBE_PATH = _fp
 
 MAX_CLIPS_VIDEO_IA = _entero_env("MAX_CLIPS_VIDEO_IA", 8)
 

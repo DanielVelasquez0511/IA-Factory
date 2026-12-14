@@ -5,9 +5,12 @@ Uso:
     python scripts/generar_imagenes.py --episodio 01              (solo muestra el plan)
     python scripts/generar_imagenes.py --episodio 01 --confirmar  (gasta API)
 
-- Antepone `memoria/estilo.md` a cada prompt.
-- Usa como referencia las imágenes de `assets/personajes/` cuyo nombre de
-  archivo coincide con un personaje mencionado en la escena.
+- Antepone `memoria/estilo.md` (solo su ficha visual) y `memoria/estilo_visual.md`
+  a cada prompt.
+- Campo opcional `"personaje": "nombre"` en la escena: si existe
+  `assets/personajes/<nombre>.png`, se envía en base64 junto al texto para mantener
+  el mismo rostro, peinado, ropa y estilo 2D. Sin el campo, se buscan imágenes de
+  `assets/personajes/` cuyo nombre aparece en la escena.
 - Caché por hash en imagenes/cache.json: nunca regenera lo que ya existe.
 """
 from __future__ import annotations
@@ -22,6 +25,7 @@ from pathlib import Path
 import requests
 
 import config
+import qa_ia
 
 EXT_REF = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
 MIME_EXT = {"image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp"}
@@ -34,8 +38,31 @@ def _slug(texto: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", t).strip("_")
 
 
+def referencia_por_nombre(nombre: str) -> Path | None:
+    """assets/personajes/<nombre>.png (o jpg/webp). Compara por nombre normalizado,
+    así que "Marta" encuentra marta.png y no se puede salir de la carpeta."""
+    objetivo = _slug(str(nombre))
+    if not objetivo:
+        return None
+    candidatos = [f for f in sorted(config.DIR_PERSONAJES.glob("*"))
+                  if f.suffix.lower() in EXT_REF and _slug(f.stem) == objetivo]
+    candidatos.sort(key=lambda f: f.suffix.lower() != ".png")  # prefiere .png
+    return candidatos[0] if candidatos else None
+
+
 def referencias_personaje(esc: dict) -> list[Path]:
-    """Imágenes de assets/personajes/ cuyo nombre aparece en la escena (máx. 2)."""
+    """Referencias de la escena.
+
+    Con el campo "personaje" se usa EXACTAMENTE esa imagen (consistencia total).
+    Sin él, se buscan imágenes de assets/personajes/ cuyo nombre aparece en la escena.
+    """
+    nombre = esc.get("personaje")
+    if nombre:
+        ref = referencia_por_nombre(nombre)
+        if ref:
+            return [ref]
+        print(f"[AVISO] escena {esc.get('id')}: no existe assets/personajes/{nombre}.png; "
+              "se genera SIN imagen de referencia.", file=sys.stderr)
     texto = "_" + _slug(" ".join(str(esc.get(k, "")) for k in
                                ("accion", "narracion", "expresion", "plano"))) + "_"
     refs = [f for f in sorted(config.DIR_PERSONAJES.glob("*"))
@@ -43,14 +70,64 @@ def referencias_personaje(esc: dict) -> list[Path]:
     return refs[:2]
 
 
-def prompt_imagen(guion: dict, esc: dict) -> str:
-    estilo = config.ARCHIVO_ESTILO.read_text(encoding="utf-8").strip()
-    pers = "; ".join(f"{p['nombre']}: {p.get('descripcion', '')}"
-                     for p in guion.get("personajes", []))
-    return (f"{estilo}\n\nEscena: {esc['accion']}.\nPlano: {esc['plano']}. "
-            f"Cámara: {esc['camara']}.\nExpresión: {esc['expresion']}.\n"
-            f"Ambiente: {esc['ambiente']}.\nPersonajes: {pers}.\n"
-            "Formato vertical 9:16. Mantén el aspecto del personaje de las imágenes de referencia.")
+def _sin_titulo(texto: str) -> str:
+    """Quita el título (# ...) y las notas internas (> ...) que no deben ir al modelo."""
+    return "\n".join(l for l in texto.splitlines()
+                     if not l.startswith(("# ", "> "))).strip()
+
+
+def reglas_de_estilo() -> str:
+    """estilo.md (solo la ficha visual, sin subtítulos/audio/narración) + estilo_visual.md."""
+    if not config.ARCHIVO_ESTILO_VISUAL.exists():
+        raise FileNotFoundError(f"Falta {config.relativa(config.ARCHIVO_ESTILO_VISUAL)}")
+    base = config.ARCHIVO_ESTILO.read_text(encoding="utf-8").split("\n## ")[0]
+    visual = config.ARCHIVO_ESTILO_VISUAL.read_text(encoding="utf-8")
+    return f"{_sin_titulo(base)}\n\n{_sin_titulo(visual)}"
+
+
+ESTILO_PIXEL_ART = (
+    "Pixel art 8-bits/16-bits estilo videojuego retro, ilustración educativa vertical 9:16. "
+    "Píxeles grandes y nítidos, paleta limitada de colores planos y saturados (rosa piel, rojo "
+    "coral, azul, amarillo), sin degradados ni antialiasing, contornos oscuros de 1 píxel, fondo "
+    "simple con cuadrícula suave. Vista de corte esquemática y amigable, no realista ni gráfica: "
+    "glóbulos rojos como discos pixelados, plaquetas como puntos amarillos, glóbulos blancos y "
+    "anticuerpos como sprites sencillos. Sin texto, sin logotipos, sin marcas de agua.")
+
+
+ESTILO_ANCLA = (
+    "ESTILO OBLIGATORIO EN ESTA ESCENA: personaje en ilustración 2D con contorno negro definido "
+    "y uniforme, sombreado plano por bloques (cel-shaded, 2-3 tonos con borde nítido) y rim light "
+    "blanco/dorado marcado en el borde, sobre un entorno oscuro y opresivo de bajo key. "
+    "EVITAR: render 3D suave tipo animación moderna (Pixar/Disney), piel con degradados suaves, "
+    "fotorrealismo o aspecto de fotografía. Sin texto, letras, números ni marcas de agua.")
+
+
+def prompt_imagen(guion: dict, esc: dict, refs: list[Path] | None = None) -> str:
+    if guion.get("sin_voz"):        # modo 8bit_sin_voz: estilo pixel art propio
+        return "\n\n".join([
+            ESTILO_PIXEL_ART,
+            f"Escena: {esc['accion']}.\nPlano: {esc['plano']}. Cámara: {esc['camara']}.\n"
+            f"Ambiente: {esc['ambiente']}.",
+            "Formato vertical 9:16. La imagen no debe contener texto, rótulos ni marcas de agua."])
+    personajes = guion.get("personajes", [])
+    nombre = esc.get("personaje")
+    if nombre:
+        personajes = [p for p in personajes if _slug(p.get("nombre", "")) == _slug(nombre)]
+    pers = "; ".join(f"{p['nombre']}: {p.get('descripcion', '')}" for p in personajes)
+    partes = [reglas_de_estilo(),
+              f"Escena: {str(esc['accion']).rstrip('. ')}.\nPlano: {esc['plano']}. "
+              f"Cámara: {esc['camara']}.\n"
+              f"Expresión: {esc['expresion']}.\nAmbiente: {esc['ambiente']}."]
+    if pers:
+        partes.append(f"Personajes: {pers}.")
+    if refs:
+        partes.append("La(s) imagen(es) adjunta(s) son la referencia del personaje"
+                      + (f" {nombre}" if nombre else "") + ". Conserva EXACTAMENTE el mismo "
+                      "rostro, peinado, ropa y estilo 2D vectorial (contorno, cel-shading y rim "
+                      "light). Solo cambian la pose, la expresión y el encuadre.")
+    partes.append(ESTILO_ANCLA)  # al final: es lo último que lee el modelo, en TODAS las escenas
+    partes.append("Formato vertical 9:16. La imagen no debe contener texto, rótulos ni marcas de agua.")
+    return "\n\n".join(partes)
 
 
 def _data_url(ruta: Path) -> str:
@@ -102,6 +179,29 @@ def generar_real(prompt: str, refs: list[Path]) -> tuple[bytes, str]:
     return base64.b64decode(m.group(2)), MIME_EXT.get(m.group(1), ".png")
 
 
+def auditar_imagen(ruta: Path, esc: dict, refs: list[Path]) -> dict:
+    """Ojo IA: audita la imagen con MODELO_QA.
+
+    Verifica: sin texto incrustado, anatomía correcta, coherencia con la referencia del
+    personaje y espacio libre arriba para subtítulos. Devuelve
+    {"aprobado": bool, "problemas": [...], "ajuste_prompt": "..."}.
+    """
+    instruccion = (
+        "Audita la PRIMERA imagen (escena generada para un video vertical 9:16). "
+        f"Escena prevista: {esc.get('accion', '')} | plano: {esc.get('plano', '')}.\n"
+        "Criterios: (1) NO hay texto, letras, números, logotipos ni marcas de agua; "
+        "(2) anatomía correcta (manos, dedos, ojos, extremidades sin deformaciones); "
+        + ("(3) el personaje mantiene rostro, peinado y vestuario de la SEGUNDA imagen (referencia); "
+           if refs else "(3) no hay referencia: omite este criterio; ")
+        + "(4) el tercio superior está despejado (sin rostro ni elementos importantes) para subtítulos. "
+        'Responde SOLO JSON: {"aprobado": bool, "problemas": ["..."], "ajuste_prompt": '
+        '"instrucción corta y concreta para corregir los problemas al regenerar"}.')
+    partes = [qa_ia.parte_imagen(ruta)] + [qa_ia.parte_imagen(r) for r in refs[:1]]
+    r = qa_ia.consultar(instruccion, partes)
+    return {"aprobado": bool(r.get("aprobado")), "problemas": r.get("problemas") or [],
+            "ajuste_prompt": str(r.get("ajuste_prompt") or "")}
+
+
 def generar_simulacro(destino: Path, numero: int) -> None:
     """Imagen de prueba `testsrc` 1080x1920 con un tono distinto por escena."""
     config.ejecutar_ffmpeg(["-f", "lavfi", "-i", "testsrc=size=1080x1920:rate=1:duration=1",
@@ -126,6 +226,7 @@ def main() -> int:
     ap.add_argument("--simulacro", action="store_true", help="Imágenes de prueba, sin API")
     ap.add_argument("--confirmar", action="store_true", help="Confirma el gasto de API")
     ap.add_argument("--solo-escena", type=int, help="Procesa solo esa escena")
+    ap.add_argument("--sin-qa", action="store_true", help="Omite el Ojo IA (auditoría de imagen)")
     args = ap.parse_args()
 
     ep = config.normalizar_episodio(args.episodio)
@@ -153,7 +254,7 @@ def main() -> int:
     for esc in escenas:
         n = int(esc["id"])
         refs = referencias_personaje(esc)
-        prompt = prompt_imagen(guion, esc)
+        prompt = prompt_imagen(guion, esc, refs)
         h = config.hash_prompt(prompt, config.MODELO_IMAGEN, *[config.hash_archivo(r) for r in refs])
         ent = cache.get(str(n))
         if ent and ent.get("hash") == h and (carpeta / ent["archivo"]).exists():
@@ -175,6 +276,9 @@ def main() -> int:
         config.registrar_error(ep, "modelo_imagen_invalido", str(e))
         return 1
 
+    esc_por_id = {int(e["id"]): e for e in escenas}
+    ruta_qa = carpeta / "qa_imagenes.json"
+    qa = config.leer_json(ruta_qa, {}) or {}
     for n, prompt, refs, h in pendientes:
         ultimo = None
         for intento in range(1, MAX_INTENTOS + 1):
@@ -182,6 +286,32 @@ def main() -> int:
                 datos, ext = generar_real(prompt, refs)
                 archivo = f"escena_{n:02d}_{h[:8]}{ext}"
                 (carpeta / archivo).write_bytes(datos)
+                # Ojo IA: auditar; si falla, ajustar el prompt y regenerar MÁXIMO 1 vez.
+                if not args.sin_qa:
+                    registro = {"aprobado": None, "regenerada": False, "problemas": []}
+                    try:
+                        res = auditar_imagen(carpeta / archivo, esc_por_id[n], refs)
+                        registro.update(aprobado=res["aprobado"], problemas=res["problemas"])
+                        if not res["aprobado"]:
+                            print(f"[Ojo IA] escena {n} rechazada: {'; '.join(res['problemas'][:3])}. "
+                                  "Regenerando 1 vez con prompt ajustado.")
+                            prompt2 = (prompt + "\n\nCORRECCIONES OBLIGATORIAS: "
+                                       + (res["ajuste_prompt"] or "; ".join(res["problemas"]))
+                                       + ". Sin texto ni letras; tercio superior despejado.")
+                            datos, ext = generar_real(prompt2, refs)
+                            archivo = f"escena_{n:02d}_{h[:8]}_r{ext}"
+                            (carpeta / archivo).write_bytes(datos)
+                            registro["regenerada"] = True
+                            res2 = auditar_imagen(carpeta / archivo, esc_por_id[n], refs)
+                            registro.update(aprobado=res2["aprobado"], problemas_final=res2["problemas"])
+                            if not res2["aprobado"]:
+                                print(f"[AVISO] escena {n}: sigue con observaciones tras regenerar; "
+                                      "revisar a mano (ver qa_imagenes.json).", file=sys.stderr)
+                    except Exception as e_qa:  # noqa: BLE001  (el QA no debe perder la imagen pagada)
+                        registro["error_qa"] = str(e_qa)
+                        print(f"[AVISO] Ojo IA no disponible en escena {n}: {e_qa}", file=sys.stderr)
+                    qa[str(n)] = registro
+                    config.escribir_json(ruta_qa, qa)
                 cache[str(n)] = {"hash": h, "archivo": archivo}
                 config.escribir_json(ruta_cache, cache)  # reanudable escena a escena
                 print(f"OK  escena {n}: {archivo}")

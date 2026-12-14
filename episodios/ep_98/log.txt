@@ -1,0 +1,4 @@
+Modo sin_voz: no se llama a ElevenLabs (voz $0).
+OK  episodios/ep_98/voz.mp3  episodios/ep_98/voz_tiempos.json  episodios/ep_98/subtitulos.ass
+OK  18 imágenes de simulacro en episodios/ep_98/imagenes
+No hay escenas video_ia que generar.

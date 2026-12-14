@@ -1,0 +1,73 @@
+{
+  "episodio": "00",
+  "fecha": "2026-12-14T01:42:23",
+  "modelo_qa": null,
+  "sincronia": {
+    "voz_s": 21.0,
+    "suma_escenas_plan_s": 21.0,
+    "suma_escenas_medida_s": 15.533,
+    "desfase_s": -5.467,
+    "tolerancia_s": 0.15,
+    "aprobado": false,
+    "escenas": [
+      {
+        "id": 1,
+        "duracion_plan_s": 6.0,
+        "duracion_medida_s": 0.533
+      },
+      {
+        "id": 2,
+        "duracion_plan_s": 7.0,
+        "duracion_medida_s": 7.0
+      },
+      {
+        "id": 3,
+        "duracion_plan_s": 8.0,
+        "duracion_medida_s": 8.0
+      }
+    ]
+  },
+  "escenas": [
+    {
+      "id": 1,
+      "estado": "revisar",
+      "motivos": [
+        "desfase global audio/video de -5.467 s"
+      ],
+      "movimiento": "local_zoom_in",
+      "clip_ia": null
+    },
+    {
+      "id": 2,
+      "estado": "revisar",
+      "motivos": [
+        "desfase global audio/video de -5.467 s"
+      ],
+      "movimiento": "video_ia",
+      "clip_ia": {
+        "archivo": "episodios/ep_00/clips/sim_video_ia_02.mp4",
+        "modelo": "google/veo-3.1-lite",
+        "auditoria": "omitida"
+      }
+    },
+    {
+      "id": 3,
+      "estado": "revisar",
+      "motivos": [
+        "desfase global audio/video de -5.467 s"
+      ],
+      "movimiento": "local_pan",
+      "clip_ia": null
+    }
+  ],
+  "resumen": {
+    "sincronia_ok": false,
+    "escenas_aprobadas": 0,
+    "escenas_a_revisar": [
+      1,
+      2,
+      3
+    ]
+  },
+  "aprobado": false
+}
