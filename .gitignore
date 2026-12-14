@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+salida_*.txt
+memoria/frames/*
+!memoria/frames/.gitkeep
+episodios/**/imagenes/
+episodios/**/clips/
+episodios/**/*.mp4
+episodios/**/*.mp3
+episodios/**/*.ass
+episodios/**/voz_tiempos.json
+episodios/**/estado.json

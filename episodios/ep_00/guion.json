@@ -1,0 +1,57 @@
+{
+  "nota": "Guion de PRUEBA para validar la tubería. No es un episodio real (menos de 15 escenas y de 290 palabras).",
+  "titulo": "La llave en el sótano",
+  "personajes": [
+    {
+      "nombre": "Marta",
+      "descripcion": "Mujer de unos 30 años, cabello oscuro recogido, chaqueta marrón gastada, mirada cansada"
+    }
+  ],
+  "dilema": {
+    "pregunta": "¿Qué debería hacer Marta?",
+    "A": "Abrir la puerta del fondo",
+    "B": "Subir y encerrar el sótano para siempre"
+  },
+  "resumen_para_siguiente": "Marta encontró una llave oxidada en el sótano y escuchó un golpe tras la puerta del fondo. Aún no decidió si abrirla.",
+  "escenas": [
+    {
+      "id": 1,
+      "duracion_s": 6,
+      "narracion": "Nadie baja al sótano de noche. Marta lo sabía.",
+      "plano": "primer plano del rostro",
+      "accion": "Marta sostiene una linterna temblorosa frente a unas escaleras de concreto",
+      "expresion": "miedo contenido",
+      "camara": "contrapicado leve",
+      "movimiento": "local_zoom_in",
+      "sfx": ["pasos_lentos", "gota_agua"],
+      "ambiente": "sótano húmedo, eco lejano",
+      "tension": 2
+    },
+    {
+      "id": 2,
+      "duracion_s": 7,
+      "narracion": "En la pared, una llave oxidada colgaba de un clavo. Y alguien la había movido hace poco.",
+      "plano": "plano detalle de la llave",
+      "accion": "La llave oscila sola bajo un contraluz ámbar entre partículas de polvo",
+      "expresion": "sin personaje visible",
+      "camara": "detalle cercano, ángulo bajo",
+      "movimiento": "video_ia",
+      "sfx": ["metal_chirrido"],
+      "ambiente": "silencio tenso, zumbido grave",
+      "tension": 3
+    },
+    {
+      "id": 3,
+      "duracion_s": 8,
+      "narracion": "Entonces, desde la puerta del fondo, sonó un golpe. ¿Abres, o subes y no vuelves nunca?",
+      "plano": "plano medio de espaldas",
+      "accion": "Marta mira una puerta de hierro oxidada al fondo del pasillo, con luz naranja por las rendijas",
+      "expresion": "desesperación y duda",
+      "camara": "paneo lateral lento",
+      "movimiento": "local_pan",
+      "sfx": ["golpe_sordo", "latido"],
+      "ambiente": "pasillo estrecho, reverberación",
+      "tension": 5
+    }
+  ]
+}
